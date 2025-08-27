@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificar Situação do Aluno</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8ff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+            color: #333;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Verificar Situação do Aluno 🎓</h1>
+
+    <div class="container">
+        <label for="notaum">Nota 1:</label>
+        <input type="number" id="notaum" min="0" max="10">
+
+        <label for="notadois">Nota 2:</label>
+        <input type="number" id="notadois" min="0" max="10">
+
+        <button onclick="calcular()">Verificar situação</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function calcular(){
+            var n1 = Number(notaum.value)
+            var n2 = Number(notadois.value)
+
+            if (isNaN(n1) || isNaN(n2) || n1 < 0 || n1 > 10 || n2 < 0 || n2 > 10) {
+                resultado.style.color = "#c0392b"
+                resultado.innerHTML = "Insira notas válidas entre 0 e 10."
+                return
+            }
+
+            var media = (n1 + n2) / 2
+
+            if (media >= 6) {
+                resultado.style.color = "#27ae60"
+                resultado.innerHTML = "Parabéns, aprovado! 🎉"
+            } else {
+                resultado.style.color = "#e74c3c"
+                resultado.innerHTML = "Tente outra vez... 😢"
+            }
+        }
+    </script>
+
+</body>
+</html>
